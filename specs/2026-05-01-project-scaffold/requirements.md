@@ -38,6 +38,7 @@ Bootstrap the AgentClinic repository so a student can clone, run two commands, a
 - **Tailwind enabled at scaffold time** even though Phase 0 doesn't style anything — switching it on later means re-running scaffold or hand-wiring PostCSS, which is more friction than just accepting the default now.
 - **Strict TypeScript.** Required by `tech-stack.md` ("Type safety end-to-end ... No `any` in domain code"). Turn it on at scaffold; don't try to retrofit later.
 - **Prettier with defaults.** No custom config; the goal is "format on save works," not a style debate.
+- **One component per file in `components/`.** `Header`, `Main`, and `Footer` each live in their own file (`components/Header.tsx`, `components/Main.tsx`, `components/Footer.tsx`) rather than as nested exports inside `Layout.tsx`. Reason: each is independently importable and testable, IDE jump-to-definition lands on the component, and future swaps (e.g., a richer `Header`) won't churn `Layout.tsx`. `Layout.tsx` is the composition root and is the only file that imports all three together.
 
 ## Context
 

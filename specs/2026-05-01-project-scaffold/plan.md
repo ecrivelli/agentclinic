@@ -36,3 +36,17 @@ Task groups mirror the roadmap bullets 1:1. Each group ends with something verif
 - 5.1 Review `git status`; ensure `node_modules`, `.next`, and `dev.db` are gitignored (defaults from scaffold + manual add for `dev.db`).
 - 5.2 Commit on branch `2026-05-01-project-scaffold`.
 - 5.3 Open PR against `main` referencing `specs/2026-05-01-project-scaffold/`.
+
+## 6. Layout shell
+
+Goal: introduce a reusable `<Layout>` component composed of three subcomponents (`<Header>`, `<Main>`, `<Footer>`) with its own CSS module so future pages render inside a consistent shell.
+
+- 6.1 Create a `components/` directory at the repo root. Add four files — one component per file, no co-located definitions:
+  - `components/Header.tsx` — server component, renders `<header>` with the site name. Default export, no other components in this file.
+  - `components/Footer.tsx` — server component, renders `<footer>` with a copyright line. Default export, no other components in this file.
+  - `components/Main.tsx` — server component, renders `<main>` and forwards `children`. Default export, no other components in this file.
+  - `components/Layout.tsx` — server component, composes `<Header />`, `<Main>{children}</Main>`, `<Footer />`. Imports the three subcomponents from their own files and the CSS module described below. This is the only file that depends on all three.
+- 6.2 Add `components/Layout.module.css` with three classes (`.header`, `.main`, `.footer`) plus a wrapper class that pins the footer to the bottom (flex column, `min-height: 100vh`). Layout.tsx imports it as `import styles from "./Layout.module.css"` and applies the classes to the matching elements.
+- 6.3 Update `app/layout.tsx` to wrap `{children}` in `<Layout>`. Remove the now-redundant `flex flex-col` body wrapper (Layout owns vertical structure).
+- 6.4 Update `app/page.tsx` to return only the page content (the `AgentClinic — open soon` paragraph). Remove its inline `<main>` element — Layout's `<Main>` is the only `<main>` on the page.
+- 6.5 Run `npm run lint` and `npx tsc --noEmit`; both pass. Boot `npm run dev` and confirm `/` still renders `AgentClinic — open soon`, with the header above and footer below.
