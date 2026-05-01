@@ -45,6 +45,7 @@ That's the bar. If we add anything that breaks it, we remove the thing — not t
 - **One framework, one ORM, one DB file.** Adding any new runtime dependency requires a written reason in the PR.
 - **Two-command setup must keep working.** Any change that breaks `npm install && npm run dev` on a fresh clone is rejected.
 - **Browser support:** latest two versions of evergreen browsers (Chrome, Edge, Firefox, Safari).
+- **Responsive by default.** Every screen must work from `≈375px` (mobile portrait) through `≈1440px+` (desktop). Mobile-first CSS: base styles target the smallest viewport, breakpoints (`min-width: 640px`, `1024px`) add room as space allows. No fixed pixel layouts, no horizontal scroll, no content cut off behind chrome. Tailwind's responsive utilities (`sm:`, `md:`, `lg:`) are the default tool; CSS modules used by the layout shell follow the same breakpoint scale.
 - **Type safety end-to-end:** Prisma types → Zod schemas → Server Action inputs. No `any` in domain code.
 
 ## When to revisit

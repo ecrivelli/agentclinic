@@ -12,6 +12,7 @@ Nano phases. Each phase is 1–3 features and should fit in a day or less. Each 
 - Install shadcn/ui; add Button, Input, Card, Dialog.
 - Define brand tokens (clinic palette, type scale) in Tailwind config.
 - Shared layout with header + footer skeleton.
+- All shell + primitive components are responsive across the mobile / tablet / desktop breakpoints declared in `tech-stack.md`.
 
 ## Phase 2 — Database foundation
 - Add Prisma with `provider = "sqlite"`, file `dev.db` in repo root (gitignored).
@@ -86,7 +87,7 @@ Nano phases. Each phase is 1–3 features and should fit in a day or less. Each 
 ## Phase 16 — Polish & launch
 - Empty states, 404/500 pages, favicon, OG image.
 - Accessibility pass (keyboard, contrast, labels).
-- Manual smoke of the booking happy path on the three target browsers.
+- Manual smoke of the booking happy path on the three target browsers, at three viewport widths each (≈375px mobile, ≈768px tablet, ≈1440px desktop).
 - Confirm `npm install && npm run dev` still works on a fresh clone, end to end.
 
 ## Out of scope (post-launch)

@@ -1,11 +1,11 @@
 .shell {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  min-height: 100svh;
 }
 
 .header {
-  padding: 1rem 1.5rem;
+  padding: 0.75rem 1rem;
   border-bottom: 1px solid rgb(0 0 0 / 0.08);
   font-weight: 600;
 }
@@ -15,12 +15,32 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem 1.5rem;
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 1.5rem 1rem;
 }
 
 .footer {
-  padding: 1rem 1.5rem;
+  padding: 0.75rem 1rem;
   border-top: 1px solid rgb(0 0 0 / 0.08);
   font-size: 0.875rem;
   color: rgb(0 0 0 / 0.6);
+}
+
+@media (min-width: 640px) {
+  .header,
+  .footer {
+    padding: 1rem 1.5rem;
+  }
+
+  .main {
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .main {
+    padding: 3rem 2rem;
+  }
 }

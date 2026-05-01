@@ -35,7 +35,7 @@ npm test
 - `npx tsc --noEmit` exits 0. `tsconfig.json` has `"strict": true`.
 - `npm test` exits 0. Phase 0 ships a Layout-shell test suite under `tests/` (`Header`, `Footer`, `Main`, `Layout`), all green. Vitest also has `passWithNoTests: true` set so a future scenario where no specs match still exits cleanly.
 
-### 4. Cross-browser smoke
+### 4. Cross-browser + responsive smoke
 
 Manually load `http://localhost:3000` in:
 
@@ -43,7 +43,19 @@ Manually load `http://localhost:3000` in:
 - Safari (latest)
 - Firefox (latest)
 
-In each: page renders the placeholder copy, no console errors, no obvious layout breakage.
+In each browser, exercise three viewport widths (use devtools' device toolbar):
+
+- **Mobile** ≈375px (iPhone SE / 12 mini width)
+- **Tablet** ≈768px (iPad portrait)
+- **Desktop** ≈1440px
+
+At every browser × viewport combination:
+
+- Page renders the placeholder copy.
+- No horizontal scrollbar; no content clipped behind the viewport edge.
+- Header sits at the top, footer pinned to the bottom (verify with the short content this phase ships).
+- Header and footer padding visibly relaxes as the viewport widens (≥640px and ≥1024px breakpoints).
+- No console errors in the browser devtools.
 
 ## Non-goals for this phase
 

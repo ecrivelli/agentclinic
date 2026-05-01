@@ -44,6 +44,7 @@ Both archetypes care less about *becoming* an agent than about evaluating whethe
 - An agent can register, get diagnosed with an ailment, and book a therapy appointment in one session.
 - Staff can run the clinic day-to-day from the dashboard without leaving the app.
 - The experience feels modern, attractive, and trustworthy in any current evergreen browser.
+- The site is fully responsive: it reads and works on a phone (≈375px wide), a tablet, and a typical laptop or desktop without horizontal scrolling, layout breakage, or cut-off content. The conference-booth archetype demos on a laptop; the course-student archetype reads on whatever device they're on. Both must succeed.
 
 ## Non-goals (for now)
 

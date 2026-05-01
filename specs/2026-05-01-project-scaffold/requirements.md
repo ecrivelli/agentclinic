@@ -40,6 +40,7 @@ Bootstrap the AgentClinic repository so a student can clone, run two commands, a
 - **Strict TypeScript.** Required by `tech-stack.md` ("Type safety end-to-end ... No `any` in domain code"). Turn it on at scaffold; don't try to retrofit later.
 - **Prettier with defaults.** No custom config; the goal is "format on save works," not a style debate.
 - **Vitest as the validation runner.** Single dependency, no jsdom / Testing Library yet — Phase 0 just wires up the runner so future phases can drop test files in without further plumbing. `npm test` must succeed on an empty test set (`passWithNoTests`) so CI-style checks don't fail before the first test lands.
+- **Responsive shell from day one.** The Layout shell's CSS is mobile-first with `640px` / `1024px` breakpoints (matching `tech-stack.md`'s "Responsive by default" rule). Even though Phase 0's only content is a single placeholder line, the shell must already handle phone / tablet / desktop without horizontal scroll, so subsequent phases inherit a working responsive base instead of having to retrofit one.
 - **One component per file in `components/`.** `Header`, `Main`, and `Footer` each live in their own file (`components/Header.tsx`, `components/Main.tsx`, `components/Footer.tsx`) rather than as nested exports inside `Layout.tsx`. Reason: each is independently importable and testable, IDE jump-to-definition lands on the component, and future swaps (e.g., a richer `Header`) won't churn `Layout.tsx`. `Layout.tsx` is the composition root and is the only file that imports all three together.
 
 ## Context
