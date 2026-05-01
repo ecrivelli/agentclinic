@@ -29,7 +29,8 @@ Bootstrap the AgentClinic repository so a student can clone, run two commands, a
 - Prisma, SQLite, any DB work — Phase 2.
 - Marketing copy beyond the placeholder string — Phase 3.
 - Auth, identity picker — Phase 5.
-- Tests, CI, deploy — explicitly post-MVP per `tech-stack.md`.
+- CI, deploy — explicitly post-MVP per `tech-stack.md`.
+- *Note:* Vitest as the validation test runner **is in scope** for Phase 0 (added late in the milestone — see `tech-stack.md`). Real tests start landing alongside the features they cover from Phase 4 onward.
 
 ## Decisions
 
@@ -38,6 +39,7 @@ Bootstrap the AgentClinic repository so a student can clone, run two commands, a
 - **Tailwind enabled at scaffold time** even though Phase 0 doesn't style anything — switching it on later means re-running scaffold or hand-wiring PostCSS, which is more friction than just accepting the default now.
 - **Strict TypeScript.** Required by `tech-stack.md` ("Type safety end-to-end ... No `any` in domain code"). Turn it on at scaffold; don't try to retrofit later.
 - **Prettier with defaults.** No custom config; the goal is "format on save works," not a style debate.
+- **Vitest as the validation runner.** Single dependency, no jsdom / Testing Library yet — Phase 0 just wires up the runner so future phases can drop test files in without further plumbing. `npm test` must succeed on an empty test set (`passWithNoTests`) so CI-style checks don't fail before the first test lands.
 - **One component per file in `components/`.** `Header`, `Main`, and `Footer` each live in their own file (`components/Header.tsx`, `components/Main.tsx`, `components/Footer.tsx`) rather than as nested exports inside `Layout.tsx`. Reason: each is independently importable and testable, IDE jump-to-definition lands on the component, and future swaps (e.g., a richer `Header`) won't churn `Layout.tsx`. `Layout.tsx` is the composition root and is the only file that imports all three together.
 
 ## Context

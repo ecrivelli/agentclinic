@@ -27,6 +27,7 @@ That's the bar. If we add anything that breaks it, we remove the thing — not t
 | Auth (MVP) | **None** — "pick who you are" picker in dev | Real auth is a distraction for the teaching scope. We mock identity with a dropdown of seeded agents/staff. |
 | Lint | ESLint (Next.js default config) | One file, zero extra setup. |
 | Format | Prettier (default config) | Optional but trivially small. |
+| Tests | **Vitest** | Validation suite for Zod schemas, Server Actions, and pure domain logic. Same TS config as the app, near-zero install weight, no separate runner. Exposed as `npm test`. |
 
 ## What's deliberately out (for now)
 
@@ -34,7 +35,7 @@ That's the bar. If we add anything that breaks it, we remove the thing — not t
 - **pnpm / yarn** — extra global install. Out; npm is fine at this size.
 - **Auth.js / NextAuth** — adds env vars, providers, callbacks. Out until we genuinely need real identity.
 - **React Hook Form** — Server Actions + `FormData` cover our forms. Out.
-- **Vitest, Playwright, GitHub Actions CI** — valuable in a real product, noise in a teaching artifact. Out for the MVP; can be added later as their own phase if needed.
+- **Playwright, GitHub Actions CI** — valuable in a real product, noise in a teaching artifact. Out for the MVP; can be added later as their own phase if needed. (Vitest moved in: see "What's in" — used for validation tests at the Server Action / Zod boundary.)
 - **Vercel deploy / hosted DB** — the project is meant to run on a laptop. Deployment is post-MVP and will come with its own short doc when we get there.
 - **Docker, devcontainers, Makefiles** — not needed; `npm install && npm run dev` does it.
 

@@ -23,15 +23,17 @@ npm run dev
 - Page renders the literal text `AgentClinic — open soon` (em-dash, exactly as specified).
 - No console errors in the browser devtools.
 
-### 3. Lint + strict typecheck clean
+### 3. Lint + strict typecheck + tests clean
 
 ```sh
 npm run lint
 npx tsc --noEmit
+npm test
 ```
 
 - `npm run lint` exits 0 with no errors (warnings tolerated only if introduced by the `create-next-app` template itself; otherwise resolve).
 - `npx tsc --noEmit` exits 0. `tsconfig.json` has `"strict": true`.
+- `npm test` exits 0. Phase 0 ships a Layout-shell test suite under `tests/` (`Header`, `Footer`, `Main`, `Layout`), all green. Vitest also has `passWithNoTests: true` set so a future scenario where no specs match still exits cleanly.
 
 ### 4. Cross-browser smoke
 
@@ -50,7 +52,8 @@ These are explicitly **not** required to merge Phase 0 and should not block the 
 - shadcn/ui components, brand colors, typography, or any design polish.
 - Database, Prisma, migrations, seed scripts.
 - Real routes beyond `/`.
-- Tests (unit, integration, E2E) or CI workflows.
+- jsdom / Testing Library / browser-DOM tests. The Phase 0 suite tests the Layout shell via `react-dom/server` static rendering — no DOM environment, no extra deps. Browser-style tests can be introduced when a real client component needs them.
+- Integration / E2E tooling (Playwright, Cypress) and CI workflows.
 - Production build (`npm run build`) being green is *nice* but not required — Phase 0 only promises `dev`.
 
 ## Merge criteria

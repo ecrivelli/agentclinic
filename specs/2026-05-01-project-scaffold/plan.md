@@ -50,3 +50,28 @@ Goal: introduce a reusable `<Layout>` component composed of three subcomponents 
 - 6.3 Update `app/layout.tsx` to wrap `{children}` in `<Layout>`. Remove the now-redundant `flex flex-col` body wrapper (Layout owns vertical structure).
 - 6.4 Update `app/page.tsx` to return only the page content (the `AgentClinic — open soon` paragraph). Remove its inline `<main>` element — Layout's `<Main>` is the only `<main>` on the page.
 - 6.5 Run `npm run lint` and `npx tsc --noEmit`; both pass. Boot `npm run dev` and confirm `/` still renders `AgentClinic — open soon`, with the header above and footer below.
+
+## 7. Wire up Vitest (validation runner)
+
+Goal: install Vitest and add an `npm test` command so the project has a working validation suite from Phase 0 onward.
+
+- 7.1 `npm install --save-dev vitest`.
+- 7.2 Add a `test` script to `package.json`: `"test": "vitest"`. Default invocation runs in watch mode locally and one-shot in CI.
+- 7.3 Add `vitest.config.ts` at the repo root with:
+  - `passWithNoTests: true` (so a future scenario where no specs match still exits 0).
+  - An `@/*` resolve alias matching `tsconfig.json`'s `paths`, so tests can import from `@/components/...` the same way the app does.
+- 7.4 Run `npm test` and confirm it exits 0.
+- 7.5 Update `tech-stack.md` "What's in" table to add a Tests row pointing at Vitest, and remove Vitest from the "What's deliberately out" list (Playwright + GitHub Actions CI stay out).
+
+## 8. Layout shell test suite
+
+Goal: lock the Layout shell behaviour in tests so future component churn doesn't silently regress the page structure.
+
+- 8.1 Add `tests/` at the repo root (Vitest's default include pattern picks up `**/*.test.tsx`).
+- 8.2 Use `react-dom/server`'s `renderToStaticMarkup` to render each component to an HTML string. **No** `jsdom`, **no** `@testing-library/react`, **no** `happy-dom` — these components are server components and don't need a DOM environment. This keeps Phase 0's dependency surface minimal and matches the "validation runner" framing.
+- 8.3 Write four test files, one per component, asserting the contract each file already documents:
+  - `tests/Header.test.tsx` — renders `<header>`, contains the site name, forwards `className`.
+  - `tests/Footer.test.tsx` — renders `<footer>`, includes the current year next to the site name, forwards `className`.
+  - `tests/Main.test.tsx` — renders `<main>` wrapping its children, forwards `className`.
+  - `tests/Layout.test.tsx` — header → main → footer order, children land inside `<main>`, exactly one of each landmark.
+- 8.4 Run `npm test`; all suites pass. Run `npm run lint` and `npx tsc --noEmit`; both still clean.
